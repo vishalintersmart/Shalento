@@ -1,58 +1,196 @@
 @use "../0-abstracts/abstracts-dir" as *
 
-.directorGrid
+.directorList
   display: grid
-  gap: fluid(16)
+  gap: fluid(56)
   margin-top: fluid(40)
 
 .directorCard
-  display: flex
-  align-items: center
-  gap: fluid(24)
-  padding: fluid(28) fluid(24)
-  border: $border-gold
-  border-radius: $radius-lg
-  background: $clr-white
-  transition: transform $dur-base $ease-out, border-color $dur-base $ease-out
-
-.directorCardAvatar
   display: grid
-  flex: none
-  place-items: center
-  width: fluid(88)
-  aspect-ratio: 1
-  border-radius: 50%
-  background: $grad-navy
-  font-size: fluidFont(28)
-  font-weight: $fw-semibold
-  color: $clr-white
+  gap: fluid(32)
+  align-items: center
+
+.directorCardMedia
+  position: relative
+  width: 100%
+  max-width: fluid(420)
+  margin-inline: auto
+  isolation: isolate
+
+  // Offset gold frame behind the portrait
+  &::before
+    content: ""
+    position: absolute
+    inset: fluid(16) fluid(-16) fluid(-16) fluid(16)
+    z-index: -1
+    border: $border-gold-strong
+    border-radius: $radius-xl $radius-xl $radius-xl fluid(120)
+    background: $grad-cream-gold
+
+  img
+    width: 100%
+    aspect-ratio: 1
+    object-fit: cover
+    border-radius: $radius-xl $radius-xl $radius-xl fluid(120)
+    box-shadow: $shadow-card
+
+.directorCardTag
+  position: absolute
+  left: fluid(16)
+  bottom: fluid(16)
+  padding: fluid(8) fluid(18)
+  border-radius: $radius-pill
+  background: $clr-navy
+  box-shadow: $shadow-button
+  font-size: var(--fs-eyebrow)
+  font-weight: $fw-medium
+  color: $clr-gold-light
+
+.directorCardRole
+  @include eyebrow
+  line-height: 1.2
 
 .directorCardName
-  font-size: var(--fs-h5)
+  margin-top: fluid(12)
+  font-size: var(--fs-h3)
   line-height: 1.2
   color: $clr-heading
 
-.directorCardRole
-  margin-top: fluid(8)
-  color: $clr-gold-text
-  font-weight: $fw-medium
+.directorCardBody > p:not(.directorCardRole)
+  margin-top: fluid(16)
+  color: $clr-body
+
+.directorCardBody .sectionRule
+  display: block
+
+.directorCardQuote
+  margin-top: fluid(28)
+  padding: fluid(24) fluid(28)
+  border-left: 4px solid $clr-gold
+  border-radius: $radius-md
+  background: $clr-navy
+  color: $clr-white
+
+  p
+    margin: 0
+
+.directorCardQuoteLabel
+  margin-bottom: fluid(8)
+  font-size: var(--fs-eyebrow)
+  font-weight: $fw-semibold
+  letter-spacing: 0.12em
+  text-transform: uppercase
+  color: $clr-gold
+
+@media (min-width: 992px)
+  .directorList
+    gap: fluid(96)
+    margin-top: fluid(64)
+
+  .directorCard
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr)
+    gap: fluid(80)
+
+  .directorCardMedia
+    max-width: none
+    margin-inline: 0
+
+  .directorCardReverse
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr)
+
+    .directorCardMedia
+      order: 2
+
+// Interaction: portrait lifts, gold frame drifts away, rule extends
+.directorCardMedia
+  transition: transform $dur-base $ease-out
+
+  &::before
+    transition: inset $dur-base $ease-out, border-color $dur-base $ease-out
+
+  img
+    transition: box-shadow $dur-base $ease-out
+
+.directorCardTag
+  transition: transform $dur-base $ease-out, background-color $dur-base $ease-out
+
+.directorCardBody .sectionRule
+  transition: width $dur-base $ease-out
+
+.directorCardQuote
+  transition: transform $dur-base $ease-out, box-shadow $dur-base $ease-out
 
 @media (hover: hover)
   .directorCard:hover
-    border-color: rgba($clr-gold, 0.7)
-    transform: translateY(fluid(-4))
+    .directorCardMedia
+      transform: translateY(fluid(-6))
 
-@media (min-width: 768px)
-  .directorGrid
-    grid-template-columns: repeat(2, minmax(0, 1fr))
-    gap: fluid(24)
+      &::before
+        inset: fluid(24) fluid(-24) fluid(-24) fluid(24)
+        border-color: $clr-gold
 
-@media (min-width: 1200px)
-  .directorGrid
-    max-width: fluid(1000)
-    margin-inline: auto
-    margin-top: fluid(56)
+      img
+        box-shadow: 0 16px 44px rgba($clr-black, 0.22)
 
-  .directorCard
-    gap: fluid(40)
-    padding: fluid(48)
+    .directorCardTag
+      transform: translateX(fluid(6))
+      background: $clr-gold-dark
+      color: $clr-white
+
+    .sectionRule
+      width: fluid(120)
+
+  .directorCardQuote:hover
+    transform: translateX(fluid(6))
+    box-shadow: $shadow-button
+
+// Scroll reveal: media slides in from its side, text rises, staggered once the card is visible
+@media (prefers-reduced-motion: no-preference)
+  .js .directorCard
+    .directorCardMedia,
+    .directorCardBody > *
+      opacity: 0
+      transitopacity: all $dur-slow $ease-out, transform $dur-slow $ease-out, inset $dur-base $ease-out
+      transition-delay: calc(var(--reveal-step, 0) * 0.1s)
+
+    .directorCardMedia
+      transform: translate3d(fluid(-48), 0, 0)
+
+    .directorCardBody > *
+      transform: translate3d(0, fluid(24), 0)
+  
+    .directorCardBody > :nth-child(1)
+      --reveal-step: 2
+    .directorCardBody > :nth-child(2)
+      --reveal-step: 3
+    .directorCardBody > :nth-child(3)
+      --reveal-step: 4
+    .directorCardBody > :nth-child(4)
+      --reveal-step: 5
+    .directorCardBody > :nth-child(5)
+      --reveal-step: 6
+    .directorCardBody > :nth-child(6)
+      --reveal-step: 7
+    .directorCardBody > :nth-child(7)
+      --reveal-step: 8
+
+  .js .directorCardReverse .directorCardMedia
+    transform: translate3d(fluid(48), 0, 0)
+
+  .js .directorCard.isVisible
+    .directorCardMedia,
+    .directorCardBody > *
+      opacity: 1
+      transform: none
+
+// Hover must outrank the reveal's end state and drop its stagger delay
+@media (hover: hover) and (prefers-reduced-motion: no-preference)
+  .js .directorCard.isVisible:hover .directorCardMedia
+    transform: translateY(fluid(-6))
+    transition-delay: 0s
+
+  .js .directorCard.isVisible .directorCardBody > *
+    transition-delay: 0s
+
+  .js .directorCard.isVisible .directorCardQuote:hover
+    transform: translateX(fluid(6))

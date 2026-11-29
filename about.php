@@ -15,7 +15,7 @@ include "main.php";
             </div>
             <div class="heroCarouselOverlay" aria-hidden="true"></div>
             <div class="container heroCarouselContent">
-                <div class="heroCarouselCopy">
+                <div class="heroCarouselCopy" data-animate>
                     <p class="sectionEyebrow">About Shalento</p>
                     <h1 class="heroCarouselTitle" id="about-title">Connecting You to Healthcare in India, with Care at Every Step.</h1>
                     <p class="heroCarouselText">Shalento Medical Journey is a UK-based healthcare coordination company helping individuals and families explore healthcare options in India. Through personalised guidance, clear communication and practical travel support, we aim to make international healthcare journeys simpler and more organised.</p>
@@ -127,22 +127,45 @@ include "main.php";
                     <h2 class="sectionTitle">The People Behind Shalento.</h2>
                     <p class="sectionText">Shalento Medical Journey is guided by a commitment to making international healthcare coordination more personal, organised and transparent. Meet the directors behind our vision.</p>
                 </div>
-                <ul class="directorGrid">
-                <li class="directorCard" data-animate data-delay="1">
-                    <span class="directorCardAvatar" aria-hidden="true">SM</span>
-                    <div>
-                        <h3 class="directorCardName">Shanton Methara Meethal</h3>
-                        <p class="directorCardRole">Director</p>
-                    </div>
-                </li>
-                <li class="directorCard" data-animate data-delay="1">
-                    <span class="directorCardAvatar" aria-hidden="true">MA</span>
-                    <div>
-                        <h3 class="directorCardName">Minnu Alex</h3>
-                        <p class="directorCardRole">Director</p>
-                    </div>
-                </li>
-                </ul>
+                <div class="directorList">
+                    <article class="directorCard" aria-labelledby="director-shanton" data-animate="fade">
+                        <figure class="directorCardMedia">
+                            <img loading="lazy" src="assets/images/director-shanton.webp" srcset="assets/images/director-shanton-480.webp 480w, assets/images/director-shanton.webp 800w" sizes="(min-width: 992px) 400px, (min-width: 576px) 420px, 100vw" width="800" height="800" alt="Shanton Methara Meethal, Director of Shalento Medical Journey Ltd" decoding="async">
+                            <figcaption class="directorCardTag">Co-founder</figcaption>
+                        </figure>
+                        <div class="directorCardBody">
+                            <p class="directorCardRole">Director</p>
+                            <h3 class="directorCardName" id="director-shanton">Shanton Methara Meethal</h3>
+                            <span class="sectionRule" aria-hidden="true"></span>
+                            <p>Shanton is the Director and co-founder of Shalento Medical Journey Ltd, bringing a strong healthcare background and a genuine passion for improving the patient experience.</p>
+                            <p>With professional experience in the UK healthcare sector, including emergency and acute care, he understands the importance of timely communication, compassionate support, organisation and attention to detail when people navigate healthcare services.</p>
+                            <p>His vision for Shalento is to make international healthcare journeys more accessible, personal and straightforward by helping patients coordinate their travel, accommodation and associated arrangements when seeking healthcare in India.</p>
+                            <p>He is committed to building trusted relationships with healthcare providers and ensuring that every patient&rsquo;s journey is approached with transparency, care and professionalism.</p>
+                            <blockquote class="directorCardQuote">
+                                <p class="directorCardQuoteLabel">His approach</p>
+                                <p>Putting people first, building trust and making every healthcare journey better organised and more reassuring.</p>
+                            </blockquote>
+                        </div>
+                    </article>
+                    <article class="directorCard directorCardReverse" aria-labelledby="director-minnu" data-animate="fade">
+                        <figure class="directorCardMedia">
+                            <img loading="lazy" src="assets/images/director-placeholder.svg" width="800" height="800" alt="Placeholder portrait for Minnu Alex, Director of Shalento Medical Journey Ltd" decoding="async">
+                            <figcaption class="directorCardTag">NHS surgical care</figcaption>
+                        </figure>
+                        <div class="directorCardBody">
+                            <p class="directorCardRole">Director</p>
+                            <h3 class="directorCardName" id="director-minnu">Minnu Alex</h3>
+                            <span class="sectionRule" aria-hidden="true"></span>
+                            <p>Minnu Alex is a Director of Shalento Medical Journey Ltd., bringing valuable healthcare experience gained through her work within the NHS, particularly in a surgical ward setting.</p>
+                            <p>Her understanding of the hospital environment and patient journey helps shape Shalento&rsquo;s commitment to providing a more organised, reassuring and patient-centred healthcare travel experience.</p>
+                            <p>She believes that compassion, trust and clear communication are essential when supporting individuals and families navigating healthcare journeys abroad. At Shalento, she contributes to the vision of making international healthcare travel more accessible, coordinated and personalised, with particular attention to the comfort and overall experience of every patient.</p>
+                            <blockquote class="directorCardQuote">
+                                <p class="directorCardQuoteLabel">Her commitment</p>
+                                <p>Together with the team, she is committed to building a service where patients feel informed, welcomed and supported throughout their journey.</p>
+                            </blockquote>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 

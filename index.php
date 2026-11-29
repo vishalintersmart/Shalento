@@ -33,7 +33,7 @@ include "main.php";
                     <div class="heroCarouselFooter">
                         <div class="heroCarouselActions">
                             <a class="btn btnNavy" href="#contact">
-                                Speak to a Journey Coordinator
+                                Speak To Our Team
                                 <img class="btnIcon" src="assets/images/icons/arrow-right-white.svg" width="20" height="20" alt="">
                             </a>
                             <a class="btn btnGold" href="#treatments">
@@ -217,7 +217,7 @@ include "main.php";
 
                 <div class="sectionActions" data-animate>
                     <a class="btn btnGold" href="#contact">
-                        Speak to a journey coordinator
+                        Speak To Our Team
                         <img class="btnIcon" src="assets/images/icons/arrow-right-white.svg" width="20" height="20" alt="">
                     </a>
                 </div>
@@ -308,7 +308,7 @@ include "main.php";
                     <div class="splitHeadingAside sectionHeadingLight">
                         <p class="sectionText">India offers a wide range of healthcare providers and medical specialities across many cities. Patients considering healthcare abroad can explore different providers, services and treatment options according to their individual requirements.</p>
                         <a class="btn btnGold sectionHeadingAction" href="#contact">
-                            Speak to a journey coordinator
+                            Speak To Our Team
                             <img class="btnIcon" src="assets/images/icons/arrow-right-white.svg" width="20" height="20" alt="">
                         </a>
                     </div>
@@ -648,9 +648,6 @@ include "main.php";
                     </details>
                 </div>
 
-                <div class="sectionActions sectionActionsStart" data-animate>
-                    <a class="btn btnOutline btnSm" href="#contact">Speak to a Journey Coordinator</a>
-                </div>
             </div>
         </section>
 

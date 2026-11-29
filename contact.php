@@ -15,7 +15,7 @@ include "main.php";
             </div>
             <div class="heroCarouselOverlay" aria-hidden="true"></div>
             <div class="container heroCarouselContent">
-                <div class="heroCarouselCopy">
+                <div class="heroCarouselCopy" data-animate>
                     <p class="sectionEyebrow">Contact us</p>
                     <h1 class="heroCarouselTitle" id="contact-title">Let&rsquo;s Talk About Your Healthcare Journey</h1>
                     <p class="heroCarouselText">Have questions about exploring healthcare options in India? Get in touch with Shalento Medical Journey. We&rsquo;re here to listen to your requirements and help you understand the coordination support available for your journey.</p>
@@ -45,21 +45,21 @@ include "main.php";
                         <p class="sectionText">Whether you are exploring healthcare options in India or need information about travel and appointment coordination, our team welcomes your enquiry. Share a few details about what you are looking for, and we can discuss the next steps.</p>
                     </div>
                     <ul class="contactDetailsList" data-animate data-delay="1">
-                        <li class="contactDetailsItem">
+                        <li class="contactDetailsItem" data-animate data-delay="1">
                             <span class="contactDetailsIcon"><img src="assets/images/icons/mail.svg" width="22" height="22" alt=""></span>
                             <span>
                                 <span class="contactDetailsLabel">Email</span>
                                 <span class="contactDetailsValue"><a href="mailto:Info@shalentomedicaljourney.co.uk">Info@shalentomedicaljourney.co.uk</a></span>
                             </span>
                         </li>
-                        <li class="contactDetailsItem">
+                        <li class="contactDetailsItem" data-animate data-delay="2">
                             <span class="contactDetailsIcon"><img src="assets/images/icons/phone.svg" width="22" height="22" alt=""></span>
                             <span>
                                 <span class="contactDetailsLabel">Phone / WhatsApp</span>
                                 <span class="contactDetailsValue"><a href="tel:+447760954262">+44 7760954262</a></span>
                             </span>
                         </li>
-                        <li class="contactDetailsItem">
+                        <li class="contactDetailsItem" data-animate data-delay="3">
                             <span class="contactDetailsIcon"><img src="assets/images/icons/map-pin.svg" width="22" height="22" alt=""></span>
                             <div>
                                 <span class="contactDetailsLabel">UK office address</span>

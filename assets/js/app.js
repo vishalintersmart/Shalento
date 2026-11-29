@@ -16,7 +16,7 @@
             // Time-based ease-out instead of the default lerp: each mouse-wheel notch glides rather than lurching forward
             duration: 1.2,
             easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-            // Leave wheel events a component already consumed (e.g. the vertical feature slider) to that component
+            // Leave wheel events a component already consumed to that component
             virtualScroll: function (data) { return !data.event.defaultPrevented; }
         });
 
@@ -32,6 +32,49 @@
             // Skip-link target is focusable (tabindex="-1"); keep its keyboard focus move
             if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
         });
+    }
+
+    /* ---------- Sticky header: pins on scroll up, hides on scroll down ---------- */
+    function initStickyHeader() {
+        var header = document.getElementById('site-header');
+        if (!header) return;
+
+        var lastY = window.scrollY;
+        var ticking = false;
+        var stuck = false;
+
+        function reset() {
+            stuck = false;
+            header.classList.remove('isStuck', 'isHidden', 'isReady');
+        }
+
+        function update() {
+            ticking = false;
+            var y = window.scrollY;
+            var delta = y - lastY;
+            // Header is absolute over the hero, so only pin once it has scrolled fully out of view
+            var threshold = header.offsetHeight + 80;
+
+            if (y <= 8) {
+                reset();
+            } else if (!stuck && y > threshold) {
+                stuck = true;
+                header.classList.add('isStuck', 'isHidden');
+                // Enable the slide only after the hidden state is painted, so pinning never flashes
+                requestAnimationFrame(function () { requestAnimationFrame(function () { if (stuck) header.classList.add('isReady'); }); });
+            } else if (stuck && Math.abs(delta) > 4) {
+                var menuOpen = header.querySelector('.siteNav.isOpen') || header.contains(document.activeElement);
+                header.classList.toggle('isHidden', delta > 0 && !menuOpen);
+            }
+            if (Math.abs(delta) > 4) lastY = y;
+        }
+
+        window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(update);
+        }, { passive: true });
+        update();
     }
 
     /* ---------- Mobile navigation ---------- */
@@ -203,8 +246,8 @@
             perPage: 1,
             gap: 16,
             breakpoints: { 768: { perPage: 2 } },
-            // Vertical + mousewheel only where a pointer is likely; avoids trapping touch scroll on phones
-            vertical: { minWidth: 992, options: { direction: 'ttb', height: 'calc(583 * var(--px))', perPage: 2, gap: 'calc(18 * var(--px))', wheel: true, wheelSleep: 500, releaseWheel: true, breakpoints: {} } }
+            // Vertical + mousewheel only where a pointer is likely; wheel scrubs the slides anywhere over the section, then releases to the page at either end
+            vertical: { minWidth: 992, options: { direction: 'ttb', height: 'calc(583 * var(--px))', perPage: 2, gap: 'calc(18 * var(--px))', scrub: true, breakpoints: {} } }
         },
         treatments: { perPage: 1, gap: 16, breakpoints: { 576: { perPage: 2 }, 992: { perPage: 3, gap: 24 }, 1200: { destroy: true } } },
         network: { perPage: 1, gap: 16, breakpoints: { 1200: { destroy: true } } },
@@ -237,6 +280,7 @@
         var count = el.querySelectorAll('.splide__list > .splide__slide').length;
         var instance = null;
         var signature = '';
+        var scrubbing = false;
 
         function stateFor(resolved) {
             var loop = !resolved.effective.destroy && count > (resolved.effective.perPage || 1);
@@ -248,17 +292,44 @@
             var state = stateFor(resolved);
             signature = state.key;
 
+            // A wheel-scrubbed slider must have ends (no loop, no autoplay), otherwise it never releases the page scroll
+            var scrub = !!resolved.options.scrub;
             instance = new window.Splide(el, Object.assign(resolved.options, {
-                type: state.loop ? 'loop' : 'slide',
-                autoplay: state.loop && !reduceMotion,
-                drag: state.loop,
-                wheel: state.loop && resolved.options.wheel
+                type: state.loop && !scrub ? 'loop' : 'slide',
+                autoplay: state.loop && !scrub && !reduceMotion,
+                drag: state.loop
             }));
             instance.mount();
+            scrubbing = scrub;
             el.dispatchEvent(new CustomEvent('slider:mounted', { detail: { splide: instance, looping: state.loop } }));
         }
 
         mount();
+
+        // Wheel scrub: while the section is on screen the wheel steps the slides; at either end it falls through to the page
+        var area = el.closest('.sectionSpace');
+        if (area) {
+            var lastGo = 0;
+            area.addEventListener('wheel', function (event) {
+                if (!scrubbing || event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+
+                var box = area.getBoundingClientRect();
+                var vh = window.innerHeight;
+                if (box.top > vh * 0.3 || box.bottom < vh * 0.7) return;
+
+                var dir = event.deltaY > 0 ? 1 : -1;
+                var atEdge = dir > 0 ? instance.index >= instance.Components.Controller.getEnd() : instance.index <= 0;
+                var now = Date.now();
+                // Swallow trackpad inertia right after a step so it doesn't leak into the page at the edge
+                if (atEdge && now - lastGo > 500) return;
+
+                event.preventDefault();
+                if (!atEdge && now - lastGo > 450) {
+                    lastGo = now;
+                    instance.go(dir > 0 ? '>' : '<');
+                }
+            }, { passive: false });
+        }
 
         var timer;
         window.addEventListener('resize', function () {
@@ -362,6 +433,7 @@
 
     initSmoothScroll();
     initNavigation();
+    initStickyHeader();
     initHeroCarousel();
     initEnquiryModal();
     initContactForm();

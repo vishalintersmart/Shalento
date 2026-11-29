@@ -16,14 +16,14 @@
                     <li><a class="siteNavLink" href="contact.php"<?= $page === 'contact' ? ' aria-current="page"' : '' ?>>Contact</a></li>
                 </ul>
                 <a class="btn btnGold siteNavCta" href="#contact" data-bs-toggle="modal" data-bs-target="#enquiryModal">
-                    Start your Journey
+                    Make An Enquiry
                     <img class="btnIcon" src="assets/images/icons/arrow-right-white.svg" width="20" height="20" alt="">
                 </a>
             </nav>
 
             <div class="siteHeaderActions">
                 <a class="btn btnGlass siteHeaderCta" href="#contact" data-bs-toggle="modal" data-bs-target="#enquiryModal">
-                    Start your Journey
+                    Make An Enquiry
                     <img class="btnIcon" src="assets/images/icons/arrow-right-gold.svg" width="20" height="20" alt="">
                 </a>
                 <button class="navToggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">

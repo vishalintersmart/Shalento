@@ -6,6 +6,36 @@
   inset: 0 0 auto
   z-index: $z-header
   color: $clr-white
+  transition: background-color $dur-base $ease-out, box-shadow $dur-base $ease-out
+
+// Pinned state (scroll up): fixed, solid navy, slides in; slide is enabled by .isReady so pinning never flashes
+.siteHeader.isStuck
+  position: fixed
+  background: $clr-navy-dark
+  box-shadow: 0 8px 24px rgba($clr-black, 0.25)
+
+  .siteHeaderInner
+    align-items: center
+    padding-block: fluid(8)
+
+  // Desktop nav and actions carry a top offset in the transparent state; drop it so everything centres on one line
+  .siteNav,
+  .siteHeaderActions
+    margin-top: 0
+
+  .siteLogo img
+    width: fluid(84)
+
+.siteHeader.isStuck.isHidden
+  transform: translateY(-100%)
+  box-shadow: none
+
+.siteHeader.isReady
+  transition: transform 0.45s $ease-out, background-color $dur-base $ease-out, box-shadow $dur-base $ease-out
+
+@media (prefers-reduced-motion: reduce)
+  .siteHeader.isReady
+    transition: background-color $dur-base $ease-out, box-shadow $dur-base $ease-out
 
 .siteHeaderInner
   display: flex
@@ -179,3 +209,18 @@
 @media (min-width: 1200px)
   .siteLogo img
     width: fluid(256)
+
+// Stuck header keeps a compact logo at every breakpoint (declared last to outrank the responsive logo sizes)
+@media (min-width: 768px)
+  .siteHeader.isStuck .siteLogo img
+    width: fluid(96)
+
+@media (min-width: 1200px)
+  .siteHeader.isStuck .siteLogo img
+    width: fluid(100)
+
+  .siteHeader.isStuck .siteNav
+    height: auto
+
+  .siteHeader.isStuck .btn
+    min-height: fluid(48)
