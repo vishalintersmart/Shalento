@@ -104,7 +104,7 @@ include "main.php";
                         <div class="splide__list">
                             <div class="splide__slide">
                                 <article class="serviceCard">
-                                    <div class="serviceCardMedia" aria-hidden="true"><img loading="lazy" src="assets/images/service-hover.webp" width="1120" height="560" alt="" decoding="async"></div>
+                                    <div class="serviceCardMedia" aria-hidden="true"><img loading="lazy" src="assets/images/service-hover-provider.webp" width="1120" height="560" alt="" decoding="async"></div>
                                     <span class="serviceCardArrow" aria-hidden="true"><img src="assets/images/icons/arrow-up-right.svg" width="17" height="17" alt=""></span>
                                     <div class="serviceCardIcon"><img loading="lazy" src="assets/images/icons/service-provider.svg" width="83" height="83" alt=""></div>
                                     <h3 class="serviceCardTitle">Provider Coordination</h3>
@@ -113,7 +113,7 @@ include "main.php";
                             </div>
                             <div class="splide__slide">
                                 <article class="serviceCard">
-                                    <div class="serviceCardMedia" aria-hidden="true"><img loading="lazy" src="assets/images/service-hover.webp" width="1120" height="560" alt="" decoding="async"></div>
+                                    <div class="serviceCardMedia" aria-hidden="true"><img loading="lazy" src="assets/images/service-hover-appointment.webp" width="1120" height="560" alt="" decoding="async"></div>
                                     <span class="serviceCardArrow" aria-hidden="true"><img src="assets/images/icons/arrow-up-right.svg" width="17" height="17" alt=""></span>
                                     <div class="serviceCardIcon"><img loading="lazy" src="assets/images/icons/service-appointment.svg" width="77" height="77" alt=""></div>
                                     <h3 class="serviceCardTitle">Appointment Assistance</h3>
@@ -122,7 +122,7 @@ include "main.php";
                             </div>
                             <div class="splide__slide">
                                 <article class="serviceCard">
-                                    <div class="serviceCardMedia" aria-hidden="true"><img loading="lazy" src="assets/images/service-hover.webp" width="1120" height="560" alt="" decoding="async"></div>
+                                    <div class="serviceCardMedia" aria-hidden="true"><img loading="lazy" src="assets/images/service-hover-journey.webp" width="1120" height="560" alt="" decoding="async"></div>
                                     <span class="serviceCardArrow" aria-hidden="true"><img src="assets/images/icons/arrow-up-right.svg" width="17" height="17" alt=""></span>
                                     <div class="serviceCardIcon"><img loading="lazy" src="assets/images/icons/service-journey.svg" width="75" height="75" alt=""></div>
                                     <h3 class="serviceCardTitle">Journey Coordination</h3>
@@ -131,7 +131,7 @@ include "main.php";
                             </div>
                             <div class="splide__slide">
                                 <article class="serviceCard">
-                                    <div class="serviceCardMedia" aria-hidden="true"><img loading="lazy" src="assets/images/service-hover.webp" width="1120" height="560" alt="" decoding="async"></div>
+                                    <div class="serviceCardMedia" aria-hidden="true"><img loading="lazy" src="assets/images/service-hover-travel.webp" width="1120" height="560" alt="" decoding="async"></div>
                                     <span class="serviceCardArrow" aria-hidden="true"><img src="assets/images/icons/arrow-up-right.svg" width="17" height="17" alt=""></span>
                                     <div class="serviceCardIcon"><img loading="lazy" src="assets/images/icons/service-travel.svg" width="76" height="76" alt=""></div>
                                     <h3 class="serviceCardTitle">Travel &amp; Local Support</h3>
@@ -140,7 +140,7 @@ include "main.php";
                             </div>
                             <div class="splide__slide">
                                 <article class="serviceCard">
-                                    <div class="serviceCardMedia" aria-hidden="true"><img loading="lazy" src="assets/images/service-hover.webp" width="1120" height="560" alt="" decoding="async"></div>
+                                    <div class="serviceCardMedia" aria-hidden="true"><img loading="lazy" src="assets/images/service-hover-accommodation.webp" width="1120" height="560" alt="" decoding="async"></div>
                                     <span class="serviceCardArrow" aria-hidden="true"><img src="assets/images/icons/arrow-up-right.svg" width="17" height="17" alt=""></span>
                                     <div class="serviceCardIcon"><img loading="lazy" src="assets/images/icons/service-accommodation.svg" width="84" height="84" alt=""></div>
                                     <h3 class="serviceCardTitle">Accommodation Assistance</h3>

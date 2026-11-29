@@ -215,13 +215,28 @@
             });
         });
 
-        new window.bootstrap.Carousel(el, {
+        var carousel = new window.bootstrap.Carousel(el, {
             interval: 6000,
             ride: reduceMotion ? false : 'carousel',
             pause: 'hover',
             touch: true,
             wrap: true
         });
+
+        // The slides sit behind the overlay and copy, so Bootstrap's own touch handler on the carousel never sees the swipe; listen on the whole hero instead
+        var hero = el.closest('.heroCarousel');
+        var startX = 0;
+        var startY = 0;
+        hero.addEventListener('touchstart', function (event) {
+            startX = event.changedTouches[0].clientX;
+            startY = event.changedTouches[0].clientY;
+        }, { passive: true });
+        hero.addEventListener('touchend', function (event) {
+            var dx = event.changedTouches[0].clientX - startX;
+            var dy = event.changedTouches[0].clientY - startY;
+            if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            if (dx < 0) carousel.next(); else carousel.prev();
+        }, { passive: true });
     }
 
     /* ---------- Splide sliders ----------

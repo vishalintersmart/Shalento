@@ -129,9 +129,21 @@
   .heroCarouselIndicators.carousel-indicators
     bottom: fluid(40)
 
-// Inner-page hero: same overlay and type, shorter, no carousel
+// Inner-page hero (About, Contact): one shared height and text measure so every inner banner matches
 .heroCarouselCompact
-  min-height: max(fluid(480), 70svh)
+  min-height: max(fluid(760), 75svh)
+
+@media (min-width: 768px)
+  .heroCarouselCompact
+    min-height: max(fluid(680), 75svh)
+
+.heroCarouselCompact .heroCarouselTitle
+  max-width: fluid(1000)
+
+// Tall enough for the longest inner-page copy, so content never makes one banner taller than another
+@media (min-width: 1200px)
+  .heroCarouselCompact
+    min-height: max(fluid(840), 75svh)
 
 .heroCarouselCompact .sectionEyebrow
   color: $clr-gold

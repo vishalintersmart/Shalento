@@ -1,6 +1,6 @@
 <?php
 // Shared document shell. Pages set $pageTitle, $pageDescription and (optional) $preloadImage before including this file.
-$assetVersion = '1.0.25';
+$assetVersion = '1.0.33';
 $page = basename($_SERVER['SCRIPT_FILENAME'], '.php');
 $home = $page === 'index' ? '' : 'index.php'; // in-page anchors stay native (and smooth-scrolled) on the home page
 $pageTitle = $pageTitle ?? 'Shalento Medical Journey | Healthcare Coordination in India';
