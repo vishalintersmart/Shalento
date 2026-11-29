@@ -316,7 +316,7 @@ include "main.php";
 
                 <div class="mediaCards">
                     <figure class="mediaCardsImage" data-animate="zoom">
-                        <img loading="lazy" src="assets/images/why-india.webp" width="1508" height="849" alt="Night view of the Earth with a glowing flight path from the UK to India" decoding="async">
+                        <img loading="lazy" src="assets/images/why-india.webp" width="1508" height="849" alt="An international couple meeting a doctor at a private hospital in India with a Shalento coordinator" decoding="async">
                     </figure>
                     <ul class="infoCardGrid">
                         <li class="infoCard" data-animate data-delay="1">

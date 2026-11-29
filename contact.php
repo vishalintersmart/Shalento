@@ -19,18 +19,6 @@ include "main.php";
                     <p class="sectionEyebrow">Contact us</p>
                     <h1 class="heroCarouselTitle" id="contact-title">Let&rsquo;s Talk About Your Healthcare Journey</h1>
                     <p class="heroCarouselText">Have questions about exploring healthcare options in India? Get in touch with Shalento Medical Journey. We&rsquo;re here to listen to your requirements and help you understand the coordination support available for your journey.</p>
-                    <div class="heroCarouselFooter">
-                        <div class="heroCarouselActions">
-                            <a class="btn btnNavy" href="#enquiry-form">
-                                Send an Enquiry
-                                <img class="btnIcon" src="assets/images/icons/arrow-right-white.svg" width="20" height="20" alt="">
-                            </a>
-                            <a class="btn btnGold" href="#contact-details">
-                                Contact Us
-                                <img class="btnIcon" src="assets/images/icons/arrow-right-white.svg" width="20" height="20" alt="">
-                            </a>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
