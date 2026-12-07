@@ -149,7 +149,7 @@ include "main.php";
                     </article>
                     <article class="directorCard directorCardReverse" aria-labelledby="director-minnu" data-animate="fade">
                         <figure class="directorCardMedia">
-                            <img loading="lazy" src="assets/images/director-placeholder.svg" width="800" height="800" alt="Placeholder portrait for Minnu Alex, Director of Shalento Medical Journey Ltd" decoding="async">
+                            <img loading="lazy" src="assets/images/director-minnu.webp" width="455" height="455" alt="Minnu Alex, Director of Shalento Medical Journey Ltd" decoding="async">
                             <figcaption class="directorCardTag">NHS surgical care</figcaption>
                         </figure>
                         <div class="directorCardBody">
@@ -165,6 +165,25 @@ include "main.php";
                             </blockquote>
                         </div>
                     </article>
+                    <!-- <article class="directorCard" aria-labelledby="director-alen" data-animate="fade">
+                        <figure class="directorCardMedia">
+                            <img loading="lazy" src="assets/images/director-alen.webp" width="412" height="412" alt="Alen Joseph, Director of Shalento Medical Journey Ltd" decoding="async">
+                            <figcaption class="directorCardTag">Co-founder</figcaption>
+                        </figure>
+                        <div class="directorCardBody">
+                            <p class="directorCardRole">Director</p>
+                            <h3 class="directorCardName" id="director-alen">Alen Joseph</h3>
+                            <span class="sectionRule" aria-hidden="true"></span>
+                            <p>Alen is the Director and co-founder of Shalento Medical Journey Ltd, bringing a unique blend of global supply chain expertise and frontline healthcare experience to simplify and elevate the international patient experience.</p>
+                            <p>Holding an MSc in Logistics and Supply Chain Management from Anglia Ruskin University (Chelmsford), a PGDM in Logistics, and a Bachelor&rsquo;s in Economics, he has four years of international operational experience across air, road, and sea freight, including leadership at the Assistant Manager level. Combined with his background in nursing, he understands both the logistical precision required for seamless cross-border travel and the real-world needs of patients navigating healthcare.</p>
+                            <p>His vision for Shalento is to bridge operational reliability with genuine human care&mdash;helping patients coordinate their travel, accommodation, and associated arrangements when seeking healthcare in India with complete clarity and peace of mind.</p>
+                            <p>He is committed to building trusted partnerships and ensuring that every step of a patient&rsquo;s journey is handled with transparency, organisation, and professionalism.</p>
+                            <blockquote class="directorCardQuote">
+                                <p class="directorCardQuoteLabel">His approach</p>
+                                <p>Combining operational precision with compassionate, people-first care so every healthcare journey feels seamless, well-organised, and reassuring.</p>
+                            </blockquote>
+                        </div>
+                    </article> -->
                 </div>
             </div>
         </section>
