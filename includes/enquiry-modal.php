@@ -69,7 +69,7 @@
                         <label class="enquiryField">Message (optional)<textarea class="enquiryInput" name="Message" maxlength="1000"></textarea></label>
                         <p class="enquiryNote">Please do not include detailed medical histories, diagnoses, test results or medical records in this initial enquiry.</p>
                     </fieldset>
-                        <label class="enquiryCheck"><input type="checkbox" name="Privacy notice acknowledged" value="Yes" required><span>I have read and acknowledge the <a href="#privacy">Privacy Notice</a>. <b class="enquiryRequired">*</b></span></label>
+                        <label class="enquiryCheck"><input type="checkbox" name="Privacy notice acknowledged" value="Yes" required><span>I have read and acknowledge the <a href="privacy.php">Privacy Notice</a>. <b class="enquiryRequired">*</b></span></label>
                         <label class="enquiryCheck"><input type="checkbox" name="Authorised to submit for another patient" value="Yes"><span>If I am submitting this enquiry on behalf of another patient, I confirm I am authorised to do so.</span></label>
                         <button class="btn btnNavy enquirySubmit" type="submit">Submit my enquiry</button>
                         <p class="enquiryCare">Your information is handled with care and used to respond to your enquiry.</p>

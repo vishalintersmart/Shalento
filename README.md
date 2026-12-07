@@ -17,7 +17,7 @@ GitHub Pages cannot run PHP: it serves the generated `*.html` copies. Edit the P
 
 - `main.php` document shell (head, shared CSS, opens `<body>`, loads the header); pages set `$pageTitle`, `$pageDescription`, `$preloadImage` first
 - `includes/header.php`, `includes/footer.php` (footer, enquiry modal, shared scripts, closes the document), `includes/enquiry-modal.php`
-- `index.php`, `about.php`, `contact.php`, `404.php`: page content only, inside `<main id="pageWrapper" class="<name>Page">`
+- `index.php`, `about.php`, `contact.php`, `privacy.php`, `404.php`: page content only, inside `<main id="pageWrapper" class="<name>Page">`
 - Bump `$assetVersion` in `main.php` after a release build
 
 ## Sass structure
@@ -28,7 +28,7 @@ GitHub Pages cannot run PHP: it serves the generated `*.html` copies. Edit the P
 - `assets/sass/3-modules` reusable sections/cards (buttons, serviceCard, treatmentCard, …)
 - `assets/sass/4-layouts` header + footer
 - `assets/sass/5-pages` page-scoped overrides only (`.homePage`, `.aboutPage`, `.contactPage`, `.errorPage`)
-- `assets/js/app.js` shared behaviour: nav, hero carousel, sliders, step animation, scroll reveal
+- `assets/js/app.js` shared behaviour (source; `npm run build:js` minifies it to `app.min.js`, which the pages load): nav, hero carousel, sliders, step animation, scroll reveal
 
 ## Sliders
 

@@ -80,7 +80,7 @@
 
         <div class="footerLegal">
             <div class="container footerLegalInner">
-                <p class="footerCopyright">© 2026 Shalento Medical Journey. All rights reserved.</p>
+                <p class="footerCopyright">© 2026 Shalento Medical Journey. All rights reserved. <a class="footerLegalLink" href="privacy.php">Privacy Notice</a></p>
                 <p class="footerLegalTag">INDIA · GLOBAL PATIENT SUPPORT</p>
             </div>
         </div>
@@ -91,7 +91,7 @@
 <script src="assets/js/vendor/bootstrap.min.js" defer></script>
 <script src="assets/js/vendor/splide.min.js" defer></script>
 <script src="assets/js/vendor/lenis.min.js" defer></script>
-<script src="assets/js/app.js?v=<?= $assetVersion ?>" defer></script>
+<script src="assets/js/app.min.js?v=<?= $assetVersion ?>" defer></script>
 
 </body>
 </html>

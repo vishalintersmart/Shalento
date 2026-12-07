@@ -1,0 +1,37 @@
+@use "../0-abstracts/abstracts-dir" as *
+
+// Privacy notice: a readable single column of legal copy
+.privacyPage
+  .privacyBody
+    max-width: fluid(820)
+    margin-inline: auto
+
+    h2
+      margin: fluid(40) 0 fluid(12)
+      font-size: var(--fs-h3)
+      font-weight: $fw-semibold
+      line-height: 1.25
+      color: $clr-heading
+
+    p, li
+      line-height: 1.7
+      color: $clr-body
+
+    p + p, p + ul, ul + p
+      margin-top: fluid(12)
+
+    ul
+      padding-left: 1.25em
+      list-style: disc
+
+    li + li
+      margin-top: fluid(6)
+
+    a
+      color: $clr-gold-text
+      text-decoration: underline
+      text-underline-offset: 2px
+
+  .privacyUpdated
+    font-size: fluidFont(14)
+    color: $clr-body

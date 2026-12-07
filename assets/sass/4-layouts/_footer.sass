@@ -62,6 +62,7 @@
 
 .footerColumns
   display: grid
+  grid-template-columns: minmax(0, 1fr)
   gap: fluid(40)
 
 .footerBrand
@@ -128,6 +129,9 @@
   align-items: flex-start
   gap: fluid(12)
 
+  > :last-child
+    min-width: 0
+
 .footerContactIcon
   display: grid
   flex: none
@@ -148,6 +152,7 @@
   color: $clr-footer-muted
 
 .footerContactValue
+  overflow-wrap: anywhere
   font-size: fluidFont(16)
   font-style: normal
   line-height: 1.45
@@ -231,6 +236,14 @@
   gap: fluid(12) fluid(28)
 
   a:hover
+    color: $clr-gold-light
+
+.footerLegalLink
+  margin-left: fluid(12)
+  text-decoration: underline
+  text-underline-offset: 2px
+
+  &:hover
     color: $clr-gold-light
 
 .footerLegalTag

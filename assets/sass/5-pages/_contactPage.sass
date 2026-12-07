@@ -18,6 +18,9 @@
     align-items: flex-start
     gap: fluid(16)
 
+    > :last-child
+      min-width: 0
+
   .contactDetailsIcon
     display: grid
     flex: none
@@ -43,6 +46,7 @@
 
   .contactDetailsValue
     font-style: normal
+    overflow-wrap: anywhere
     line-height: 1.45
     color: $clr-heading
 

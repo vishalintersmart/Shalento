@@ -11,10 +11,12 @@ function render(string $page): string
     return ob_get_clean();
 }
 
-foreach (['index', 'about', 'contact', '404'] as $page) {
+foreach (['index', 'about', 'contact', 'privacy', '404'] as $page) {
     $html = render($page);
     // Internal links point at the static copies
-    $html = preg_replace('/href="(index|about|contact|404)\.php/', 'href="$1.html', $html);
+    $html = preg_replace('/href="(index|about|contact|privacy|404)\.php/', 'href="$1.html', $html);
+    // Canonical and Open Graph URLs are absolute, so they need the same swap
+    $html = preg_replace('/(content|href)="(https:\/\/[^"]*?)\.php"/', '$1="$2.html"', $html);
     file_put_contents($page . '.html', $html);
     echo "$page.html\n";
 }

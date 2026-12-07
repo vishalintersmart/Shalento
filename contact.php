@@ -112,7 +112,7 @@ include "main.php";
                         </fieldset>
 
                         <div>
-                            <label class="enquiryCheck"><input type="checkbox" name="Consent" value="Yes" required data-error="Please confirm your consent to continue."><span>I agree to Shalento Medical Journey contacting me about my enquiry and acknowledge the <a href="#privacy">Privacy Policy</a>. <b class="enquiryRequired">*</b></span></label>
+                            <label class="enquiryCheck"><input type="checkbox" name="Consent" value="Yes" required data-error="Please confirm your consent to continue."><span>I agree to Shalento Medical Journey contacting me about my enquiry and acknowledge the <a href="privacy.php">Privacy Policy</a>. <b class="enquiryRequired">*</b></span></label>
                         </div>
                         <button class="btn btnNavy enquirySubmit" type="submit">Send Enquiry</button>
                     </form>
