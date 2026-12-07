@@ -122,6 +122,39 @@
         });
     }
 
+    /* ---------- Enquiry mailer: posts the form as JSON to send-enquiry.php (Brevo) ---------- */
+    function sendEnquiry(form, type, button) {
+        var fields = {};
+        new FormData(form).forEach(function (value, key) {
+            if (key === 'website') return;
+            (fields[key] = fields[key] || []).push(String(value));
+        });
+
+        var error = form.querySelector('[data-send-error]');
+        if (!error) {
+            error = document.createElement('p');
+            error.className = 'enquiryError';
+            error.setAttribute('role', 'alert');
+            error.setAttribute('data-send-error', '');
+            button.insertAdjacentElement('afterend', error);
+        }
+        error.textContent = '';
+        button.disabled = true;
+
+        return fetch('send-enquiry.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ form: type, website: form.elements.website ? form.elements.website.value : '', fields: fields })
+        }).then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (result) {
+                if (!response.ok || !result.ok) throw new Error(result.error || '');
+            });
+        }).catch(function (err) {
+            error.textContent = err.message || 'We could not send your enquiry. Please try again or email us directly.';
+            return Promise.reject(err);
+        }).finally(function () { button.disabled = false; });
+    }
+
     /* ---------- Enquiry modal (Bootstrap) ---------- */
     function initEnquiryModal() {
         var modal = document.getElementById('enquiryModal');
@@ -138,20 +171,16 @@
             done.hidden = true;
         });
 
-        // No backend yet: hand the enquiry to the visitor's mail app, addressed to the form action
         form.addEventListener('submit', function (event) {
             event.preventDefault();
-            var lines = [];
-            new FormData(form).forEach(function (value, key) {
-                if (String(value).trim()) lines.push(key + ': ' + value);
-            });
-            window.location.href = form.getAttribute('action') + '?subject=' + encodeURIComponent('Consultation request') + '&body=' + encodeURIComponent(lines.join('\n'));
-            form.hidden = true;
-            done.hidden = false;
+            sendEnquiry(form, 'enquiry', form.querySelector('[type="submit"]')).then(function () {
+                form.hidden = true;
+                done.hidden = false;
+            }, function () {});
         });
     }
 
-    /* ---------- Contact form: accessible inline errors, then hand off to the mail app ---------- */
+    /* ---------- Contact form: accessible inline errors, then send ---------- */
     function initContactForm() {
         var form = document.querySelector('[data-contact-form]');
         var done = document.querySelector('[data-contact-done]');
@@ -191,15 +220,11 @@
             });
             if (firstInvalid) return firstInvalid.focus();
 
-            var lines = [];
-            new FormData(form).forEach(function (value, key) {
-                if (key !== 'website' && String(value).trim()) lines.push(key + ': ' + value);
-            });
-            // No backend yet: hand the enquiry to the visitor's mail app, addressed to the form action
-            window.location.href = form.getAttribute('action') + '?subject=' + encodeURIComponent('Website enquiry') + '&body=' + encodeURIComponent(lines.join('\n'));
-            form.hidden = true;
-            done.hidden = false;
-            done.scrollIntoView({ block: 'center' });
+            sendEnquiry(form, 'contact', form.querySelector('[type="submit"]')).then(function () {
+                form.hidden = true;
+                done.hidden = false;
+                done.scrollIntoView({ block: 'center' });
+            }, function () {});
         });
     }
 

@@ -38,3 +38,12 @@
 </IfModule>
 
 Options -Indexes
+
+# Never serve secrets, mail internals or stored enquiries
+<FilesMatch "^config\.(local|sample)\.php$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(storage|includes/mail)/ - [F,L]
+</IfModule>

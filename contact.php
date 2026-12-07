@@ -64,7 +64,7 @@ include "main.php";
                         <p class="sectionText">Complete the form below and our team will review your enquiry and get in touch using your preferred contact method.</p>
                     </div>
 
-                    <form id="contactForm" data-contact-form action="mailto:Info@shalentomedicaljourney.co.uk" method="post" novalidate>
+                    <form id="contactForm" data-contact-form action="send-enquiry.php" method="post" novalidate>
                         <div class="contactFormTrap" aria-hidden="true">
                             <label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
                         </div>
@@ -119,7 +119,7 @@ include "main.php";
 
                     <div class="contactFormDone" data-contact-done role="status" hidden>
                         <h3>Thank you for your enquiry</h3>
-                        <p>Your email app has opened with your enquiry ready to send. Press send to complete it, and our team will get in touch using your preferred contact method.</p>
+                        <p>Your enquiry has been sent. Our team will get in touch using your preferred contact method.</p>
                     </div>
                 </section>
             </div>

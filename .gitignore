@@ -2,3 +2,6 @@ node_modules/
 .playwright-mcp/
 *.css.map
 FRONTEND-QA-REPORT.md
+config.local.php
+storage/*
+!storage/.gitkeep
