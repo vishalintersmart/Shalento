@@ -24,10 +24,12 @@ function smtpSend(array $c, string $to, string $toName, string $replyTo, string 
         return $expect($code);
     };
 
+    $cc = array_filter(array_map('trim', (array) ($c['cc'] ?? [])));
     $boundary = bin2hex(random_bytes(12));
     $headers = [
         'From: ' . $addr($c['from_email'], $c['from_name'] ?? 'Shalento Website'),
         'To: ' . $addr($to, $toName),
+        ...($cc ? ['Cc: ' . implode(', ', array_map(static fn($e) => '<' . $clean($e) . '>', $cc))] : []),
         'Reply-To: ' . $addr($replyTo, $replyName),
         'Subject: ' . $enc($subject),
         'Date: ' . date('r'),
@@ -49,6 +51,7 @@ function smtpSend(array $c, string $to, string $toName, string $replyTo, string 
         && $cmd(base64_encode($c['smtp_pass']), '235')
         && $cmd('MAIL FROM:<' . $clean($c['from_email']) . '>', '250')
         && $cmd('RCPT TO:<' . $clean($to) . '>', '250')
+        && array_reduce($cc, static fn($ok, $e) => $ok && $cmd('RCPT TO:<' . $clean($e) . '>', '250'), true)
         && $cmd('DATA', '354')
         && $cmd(implode("\r\n", $headers) . "\r\n\r\n" . preg_replace('/^\./m', '..', $body) . "\r\n.", '250');
     if (!$ok) error_log('SMTP send failed, last server reply: ' . $last);

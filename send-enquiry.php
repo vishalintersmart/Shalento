@@ -69,11 +69,13 @@ if (empty($config['brevo_key'])) {
 $payload = [
     'sender' => ['name' => $config['from_name'] ?? 'Shalento Website', 'email' => $config['from_email']],
     'to' => [['email' => $config['to'], 'name' => $config['to_name'] ?? $config['to']]],
+    'cc' => array_map(static fn($e) => ['email' => $e], array_values(array_filter((array) ($config['cc'] ?? [])))) ?: null,
     'replyTo' => ['email' => $email, 'name' => $data['Full name'][0]],
     'subject' => $mail['subject'],
     'htmlContent' => $mail['html'],
     'textContent' => $mail['text'],
 ];
+$payload = array_filter($payload, static fn($v) => $v !== null);
 
 $ch = curl_init('https://api.brevo.com/v3/smtp/email');
 curl_setopt_array($ch, [
