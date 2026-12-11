@@ -69,16 +69,27 @@
   text-align: center
   color: $clr-muted
 
-.enquiryDone
-  padding: 24px 0
+.enquirySuccess
+  --bs-modal-width: 460px
+
+.enquirySuccessBody
+  position: relative
+  padding: 48px 32px 40px
   text-align: center
 
-.enquiryDoneTitle
-  font-size: var(--fs-h3)
-  color: $clr-navy
+  p
+    margin: 12px 0 24px
 
-.enquiryDone p
-  margin-top: 8px
+.enquirySuccessIcon
+  display: block
+  margin-inline: auto
+  color: $clr-gold-dark
+
+.enquirySuccessTitle
+  margin-top: 16px
+  font-size: var(--fs-h3)
+  font-weight: $fw-semibold
+  color: $clr-navy
 
 @media (min-width: 768px)
   .enquiryModalHeader

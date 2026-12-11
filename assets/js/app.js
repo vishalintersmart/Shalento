@@ -155,27 +155,34 @@
         }).finally(function () { button.disabled = false; });
     }
 
+    /* ---------- Success popup, shown after either form is sent ---------- */
+    function showSuccess() {
+        var el = document.getElementById('enquirySuccessModal');
+        if (!el || !window.bootstrap) return;
+        // Lenis scrolls the window itself, so stop it while the popup is open
+        el.addEventListener('show.bs.modal', function () { if (lenis) lenis.stop(); }, { once: true });
+        el.addEventListener('hidden.bs.modal', function () { if (lenis) lenis.start(); }, { once: true });
+        window.bootstrap.Modal.getOrCreateInstance(el).show();
+    }
+
     /* ---------- Enquiry modal (Bootstrap) ---------- */
     function initEnquiryModal() {
         var modal = document.getElementById('enquiryModal');
         var form = document.getElementById('enquiryForm');
-        var done = document.getElementById('enquiryDone');
-        if (!modal || !form || !done) return;
+        if (!modal || !form) return;
 
         // Lenis scrolls the window itself, so Bootstrap's body overflow lock alone doesn't stop the page behind
         modal.addEventListener('show.bs.modal', function () { if (lenis) lenis.stop(); });
         modal.addEventListener('hidden.bs.modal', function () {
             if (lenis) lenis.start();
             form.reset();
-            form.hidden = false;
-            done.hidden = true;
         });
 
         form.addEventListener('submit', function (event) {
             event.preventDefault();
             sendEnquiry(form, 'enquiry', form.querySelector('[type="submit"]')).then(function () {
-                form.hidden = true;
-                done.hidden = false;
+                modal.addEventListener('hidden.bs.modal', showSuccess, { once: true });
+                window.bootstrap.Modal.getInstance(modal).hide();
             }, function () {});
         });
     }
@@ -183,8 +190,7 @@
     /* ---------- Contact form: accessible inline errors, then send ---------- */
     function initContactForm() {
         var form = document.querySelector('[data-contact-form]');
-        var done = document.querySelector('[data-contact-done]');
-        if (!form || !done) return;
+        if (!form) return;
 
         function clearError(field) {
             var error = document.getElementById(field.getAttribute('aria-describedby') || '');
@@ -221,9 +227,8 @@
             if (firstInvalid) return firstInvalid.focus();
 
             sendEnquiry(form, 'contact', form.querySelector('[type="submit"]')).then(function () {
-                form.hidden = true;
-                done.hidden = false;
-                done.scrollIntoView({ block: 'center' });
+                form.reset();
+                showSuccess();
             }, function () {});
         });
     }
