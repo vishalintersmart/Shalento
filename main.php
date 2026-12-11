@@ -14,7 +14,6 @@ $pageDescription = $pageDescription ?? 'Shalento Medical Journey connects UK pat
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $pageTitle ?></title>
     <meta name="description" content="<?= $pageDescription ?>">
-    <meta name="robots" content="noindex, nofollow, noarchive">
 <?php if ($page !== '404') : ?>
     <link rel="canonical" href="<?= $siteUrl . ($page === 'index' ? '' : $page . '.php') ?>">
     <meta property="og:type" content="website">

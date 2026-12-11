@@ -50,6 +50,15 @@ if (empty($config['to'])) respond(503, ['ok' => false, 'error' => 'Email is not 
 
 $mail = renderEnquiryEmail($type, $data);
 
+// SMTP relay takes priority over the API key when its password is set
+if (!empty($config['smtp_pass'])) {
+    require __DIR__ . '/includes/mail/smtp.php';
+    if (!smtpSend($config, $config['to'], $config['to_name'] ?? $config['to'], $email, $data['Full name'][0], $mail['subject'], $mail['html'], $mail['text'])) {
+        respond(502, ['ok' => false, 'error' => 'We could not send your enquiry. Please try again or email us directly.']);
+    }
+    respond(200, ['ok' => true]);
+}
+
 if (empty($config['brevo_key'])) {
     if (empty($config['debug'])) respond(503, ['ok' => false, 'error' => 'Email is not configured.']);
     // Dev only: keep the rendered email for visual review instead of sending

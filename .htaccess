@@ -1,9 +1,5 @@
-# Shalento — staging/server configuration. Every block is module-guarded, so it is a no-op where a module is disabled.
+# Shalento — server configuration. Every block is module-guarded, so it is a no-op where a module is disabled.
 
-# Keep this build out of search engines (staging requirement). Remove before go-live.
-<IfModule mod_headers.c>
-    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
-</IfModule>
 
 # Security headers
 <IfModule mod_headers.c>

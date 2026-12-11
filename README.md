@@ -8,10 +8,7 @@ PHP-assembled static site (PHP only composes shared templates; no application lo
 npm install
 npm run build      # copies vendor JS (Bootstrap, Splide) + compiles app.min.css / pages.min.css
 npm run watch:css  # recompile on change while developing
-npm run build:static # render *.php to *.html for GitHub Pages (needs php on PATH; `npm run build` runs it)
 ```
-
-GitHub Pages cannot run PHP: it serves the generated `*.html` copies. Edit the PHP, then run `npm run build` before pushing.
 
 ## Page structure
 
