@@ -116,6 +116,11 @@ include "main.php";
                         </div>
                         <button class="btn btnNavy enquirySubmit" type="submit">Send Enquiry</button>
                     </form>
+
+                    <div class="contactFormDone" data-contact-done role="status" hidden>
+                        <h3>Thank you for your enquiry</h3>
+                        <p>Your enquiry has been sent. Our team will get in touch using your preferred contact method.</p>
+                    </div>
                 </section>
             </div>
         </div>

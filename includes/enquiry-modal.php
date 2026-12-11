@@ -74,21 +74,10 @@
                         <button class="btn btnNavy enquirySubmit" type="submit">Submit my enquiry</button>
                         <p class="enquiryCare">Your information is handled with care and used to respond to your enquiry.</p>
                     </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-<!-- Enquiry sent confirmation -->
-    <div class="modal fade enquiryModal enquirySuccess" id="enquirySuccessModal" tabindex="-1" aria-labelledby="enquirySuccessTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content enquiryModalContent">
-                <div class="enquirySuccessBody" role="status">
-                    <button type="button" class="enquiryModalClose" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <svg class="enquirySuccessIcon" viewBox="0 0 24 24" width="56" height="56" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <h2 class="enquirySuccessTitle" id="enquirySuccessTitle">Enquiry sent successfully</h2>
-                    <p>Thank you for contacting Shalento Medical Journey. Our team will be in touch shortly to discuss your healthcare coordination requirements.</p>
-                    <button type="button" class="btn btnNavy" data-bs-dismiss="modal">Close</button>
+                    <div class="enquiryDone" id="enquiryDone" role="status" hidden>
+                        <h3 class="enquiryDoneTitle">Thank you for your enquiry</h3>
+                        <p>Your enquiry has been sent. Our team will contact you to discuss your healthcare coordination requirements.</p>
+                    </div>
                 </div>
             </div>
         </div>
