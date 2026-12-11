@@ -1,6 +1,6 @@
 <?php
 // Shared document shell. Pages set $pageTitle, $pageDescription and (optional) $preloadImage before including this file.
-$assetVersion = '1.0.45';
+$assetVersion = '1.0.48';
 $siteUrl = 'https://shalentomedicaljourney.co.uk/'; // production origin for canonical and Open Graph URLs; update if the live domain differs
 $page = basename($_SERVER['SCRIPT_FILENAME'], '.php');
 $home = $page === 'index' ? '' : 'index.php'; // in-page anchors stay native (and smooth-scrolled) on the home page
