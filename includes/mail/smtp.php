@@ -13,8 +13,10 @@ function smtpSend(array $c, string $to, string $toName, string $replyTo, string 
     stream_set_timeout($fp, 15);
 
     // Reads a (possibly multi-line) reply and checks its code
-    $expect = static function (string $code) use ($fp): bool {
+    $last = '';
+    $expect = static function (string $code) use ($fp, &$last): bool {
         do { $line = fgets($fp, 1024); } while ($line !== false && ($line[3] ?? '') === '-');
+        $last = $line === false ? 'no reply (timeout/closed)' : trim($line);
         return $line !== false && str_starts_with($line, $code);
     };
     $cmd = static function (string $line, string $code) use ($fp, $expect): bool {
@@ -49,7 +51,7 @@ function smtpSend(array $c, string $to, string $toName, string $replyTo, string 
         && $cmd('RCPT TO:<' . $clean($to) . '>', '250')
         && $cmd('DATA', '354')
         && $cmd(implode("\r\n", $headers) . "\r\n\r\n" . preg_replace('/^\./m', '..', $body) . "\r\n.", '250');
-    if (!$ok) error_log('SMTP send failed');
+    if (!$ok) error_log('SMTP send failed, last server reply: ' . $last);
     @fwrite($fp, "QUIT\r\n");
     fclose($fp);
     return $ok;
